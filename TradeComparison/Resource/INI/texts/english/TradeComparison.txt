@@ -1,0 +1,16 @@
+TC_SetOrigin {Set origin}
+TC_Clear {Clear}
+TC_SetDestination {Set destination}
+TC_Selected {Selected}
+TC_Route {Route}
+TC_Type {Type}
+TC_OriginBuy {Origin buy}
+TC_DestinationSell {Dest. sell}
+TC_Profit {Profit}
+TC_ProfitWeight {Profit/Wt}
+TC_FindBestTrades {Find best trades}
+TC_Destination {Destination}
+TC_BestTradesFrom {Best trades from}
+TC_SetOriginBeforeBest {Set origin before using Find best trades}
+TC_NoProfitableTrades {No profitable known trades from}
+TC_SmugglerPriceNote {* = Smuggler required}

@@ -1,0 +1,250 @@
+#find
+item = QB_SCROLLER,TRADEBOOK_SCROLL_CITY
+item = QB_TABLE,TRADEBOOK_TABLE_GOODS
+item = QB_SCROLLER,TRADEBOOK_SCROLL_GOODS
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;	STATISTICS
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+#replacewith
+item = QB_SCROLLER,TRADEBOOK_SCROLL_CITY
+item = QB_TABLE,TRADEBOOK_TABLE_GOODS
+item = QB_SCROLLER,TRADEBOOK_SCROLL_GOODS
+item = QB_TABLE,TRADE_ROUTE_TABLE_GOODS
+item = QB_SCROLLER,TRADE_ROUTE_SCROLL_GOODS
+item = QB_TABLE,TRADE_BEST_TABLE_GOODS
+item = QB_SCROLLER,TRADE_BEST_SCROLL_GOODS
+item = 501,FORMATEDTEXT,TRADE_ROUTE_RESULTS_TITLE
+item = 501,FORMATEDTEXT,TRADE_ROUTE_STATUS
+item = 501,FORMATEDTEXT,TRADE_ROUTE_SMUGGLER_NOTE
+item = 202,TEXTBUTTON2,TRADE_ROUTE_ORIGIN_BUTTON
+item = 202,TEXTBUTTON2,TRADE_ROUTE_CLEAR_BUTTON
+item = 202,TEXTBUTTON2,TRADE_ROUTE_DESTINATION_BUTTON
+item = 202,TEXTBUTTON2,TRADE_ROUTE_BEST_BUTTON
+item = 503,FORMATEDTEXT,TRADE_ROUTE_ORIGIN_LABEL
+item = 503,FORMATEDTEXT,TRADE_ROUTE_CLEAR_LABEL
+item = 503,FORMATEDTEXT,TRADE_ROUTE_DESTINATION_LABEL
+item = 503,FORMATEDTEXT,TRADE_ROUTE_BEST_LABEL
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;	STATISTICS
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+#endreplace
+
+#find
+command = rclick,select:TRADEBOOK_TABLE_CITY,event:ShowInfoWindow
+command = upstep
+command = downstep
+position = 33,100,338,511
+backimage = piclist=BLANK, picname=BLANK, color=(235,128,128,128)
+selectimage = piclist=le_icons, picname=selectbar, color=(225,128,128,128)
+scroller = TRADEBOOK_SCROLL_CITY
+rowquantity = 18
+colquantity = 4
+vlinewidth = 1
+hlineheight = 1
+#replacewith
+command = rclick,select:TRADEBOOK_TABLE_CITY,event:ShowInfoWindow
+command = upstep
+command = downstep
+position = 33,100,338,432
+backimage = piclist=BLANK, picname=BLANK, color=(235,128,128,128)
+selectimage = piclist=le_icons, picname=selectbar, color=(225,128,128,128)
+scroller = TRADEBOOK_SCROLL_CITY
+rowquantity = 15
+colquantity = 4
+vlinewidth = 1
+hlineheight = 1
+#endreplace
+
+#find
+command = deactivate,event:exitCancel
+command = downstep
+command = upstep
+position = 377,125,391,508
+ownedcontrol = TRADEBOOK_TABLE_CITY
+
+[TRADEBOOK_TABLE_GOODS]
+command = deactivate,event:exitCancel
+#replacewith
+command = deactivate,event:exitCancel
+command = downstep
+command = upstep
+position = 377,125,391,432
+ownedcontrol = TRADEBOOK_TABLE_CITY
+
+[TRADE_ROUTE_STATUS]
+position = 33,435,391,458
+font = interface_quest_textn
+fontScale = 0.60
+lineSpace = 10
+alignment = center
+bShowGlowCursor = 0
+
+[TRADE_ROUTE_SMUGGLER_NOTE]
+position = 422,510,755,532
+font = interface_quest_textn
+fontScale = 0.60
+lineSpace = 10
+alignment = center
+bShowGlowCursor = 0
+
+[TRADE_ROUTE_ORIGIN_BUTTON]
+position = 33,463,155,490
+command = activate
+command = click
+command = deactivate,event:exitCancel
+glowoffset = 0,0
+
+[TRADE_ROUTE_CLEAR_BUTTON]
+position = 160,463,255,490
+command = activate
+command = click
+command = deactivate,event:exitCancel
+glowoffset = 0,0
+
+[TRADE_ROUTE_DESTINATION_BUTTON]
+position = 260,463,391,490
+command = activate
+command = click
+command = deactivate,event:exitCancel
+glowoffset = 0,0
+
+[TRADE_ROUTE_ORIGIN_LABEL]
+position = 33,468,155,488
+font = interface_button
+fontScale = 0.75
+lineSpace = 10
+alignment = center
+bShowGlowCursor = 0
+
+[TRADE_ROUTE_CLEAR_LABEL]
+position = 160,468,255,488
+font = interface_button
+fontScale = 0.75
+lineSpace = 10
+alignment = center
+bShowGlowCursor = 0
+
+[TRADE_ROUTE_DESTINATION_LABEL]
+position = 260,468,391,488
+font = interface_button
+fontScale = 0.75
+lineSpace = 10
+alignment = center
+bShowGlowCursor = 0
+
+[TRADE_ROUTE_BEST_BUTTON]
+position = 33,495,391,522
+command = activate
+command = click
+command = deactivate,event:exitCancel
+glowoffset = 0,0
+
+[TRADE_ROUTE_BEST_LABEL]
+position = 33,500,391,520
+font = interface_button
+fontScale = 0.72
+lineSpace = 10
+alignment = center
+bShowGlowCursor = 0
+
+[TRADE_ROUTE_RESULTS_TITLE]
+position = 422,82,755,100
+font = interface_quest_textn
+fontScale = 0.72
+lineSpace = 10
+alignment = center
+bShowGlowCursor = 0
+
+[TRADEBOOK_TABLE_GOODS]
+command = deactivate,event:exitCancel
+#endreplace
+
+#find
+[TRADEBOOK_SCROLL_GOODS]
+command = click, select:TRADEBOOK_TABLE_GOODS
+command = deactivate,event:exitCancel
+command = downstep
+command = upstep
+position = 760,125,774,508
+ownedcontrol = TRADEBOOK_TABLE_GOODS
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;	STATISTICS
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+#replacewith
+[TRADEBOOK_SCROLL_GOODS]
+command = click, select:TRADEBOOK_TABLE_GOODS
+command = deactivate,event:exitCancel
+command = downstep
+command = upstep
+position = 760,125,774,508
+ownedcontrol = TRADEBOOK_TABLE_GOODS
+
+[TRADE_ROUTE_TABLE_GOODS]
+command = deactivate,event:exitCancel
+command = click,select:TRADE_ROUTE_TABLE_GOODS
+command = upstep
+command = downstep
+position = 422,100,755,511
+backimage = piclist=BLANK, picname=BLANK, color=(235,128,128,128)
+selectimage = piclist=le_icons, picname=selectbar, color=(225,128,128,128)
+scroller = TRADE_ROUTE_SCROLL_GOODS
+rowquantity = 18
+colquantity = 6
+vlinewidth = 1
+hlineheight = 1
+headerlineheight = 1
+borderwidth = 0
+bordercornersize = 0,0
+fonttitle = INTERFACE_QUEST_TEXTN
+fonttitlescale = 0.72
+fontcell = INTERFACE_QUEST_TEXTN
+fontcellscale = 0.72
+fontcellvalignment = center
+colswidth = 115,22,50,50,45,59
+rowsheight = 27,22
+NormalLineHeight = 16
+
+[TRADE_ROUTE_SCROLL_GOODS]
+command = click, select:TRADE_ROUTE_TABLE_GOODS
+command = deactivate,event:exitCancel
+command = downstep
+command = upstep
+position = 760,125,774,508
+ownedcontrol = TRADE_ROUTE_TABLE_GOODS
+
+[TRADE_BEST_TABLE_GOODS]
+command = deactivate,event:exitCancel
+command = click,select:TRADE_BEST_TABLE_GOODS
+command = upstep
+command = downstep
+position = 422,100,755,511
+backimage = piclist=BLANK, picname=BLANK, color=(235,128,128,128)
+selectimage = piclist=le_icons, picname=selectbar, color=(225,128,128,128)
+scroller = TRADE_BEST_SCROLL_GOODS
+rowquantity = 17
+colquantity = 6
+vlinewidth = 1
+hlineheight = 1
+headerlineheight = 1
+borderwidth = 0
+bordercornersize = 0,0
+fonttitle = INTERFACE_QUEST_TEXTN
+fonttitlescale = 0.68
+fontcell = INTERFACE_QUEST_TEXTN
+fontcellscale = 0.68
+fontcellvalignment = center
+colswidth = 105,80,42,42,32,40
+rowsheight = 27,22
+NormalLineHeight = 16
+
+[TRADE_BEST_SCROLL_GOODS]
+command = click, select:TRADE_BEST_TABLE_GOODS
+command = deactivate,event:exitCancel
+command = downstep
+command = upstep
+position = 760,125,774,508
+ownedcontrol = TRADE_BEST_TABLE_GOODS
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;	STATISTICS
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+#endreplace

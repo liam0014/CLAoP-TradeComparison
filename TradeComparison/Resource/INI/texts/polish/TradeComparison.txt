@@ -1,0 +1,16 @@
+TC_SetOrigin {Początek}
+TC_Clear {Wyczyść}
+TC_SetDestination {Cel}
+TC_Selected {Wybrano}
+TC_Route {Trasa}
+TC_Type {Typ}
+TC_OriginBuy {Kupno start}
+TC_DestinationSell {Sprzed. cel}
+TC_Profit {Zysk}
+TC_ProfitWeight {Zysk/Waga}
+TC_FindBestTrades {Najlepsze transakcje}
+TC_Destination {Cel}
+TC_BestTradesFrom {Najlepsze transakcje z}
+TC_SetOriginBeforeBest {Najpierw ustaw port początkowy przed wyszukaniem najlepszych transakcji}
+TC_NoProfitableTrades {Brak znanych zyskownych transakcji z}
+TC_SmugglerPriceNote {* = Wymagany przemytnik}

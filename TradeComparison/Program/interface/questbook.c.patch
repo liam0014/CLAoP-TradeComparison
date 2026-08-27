@@ -1,0 +1,667 @@
+#find
+int currentTab = 0;
+int maxQuestsNum = 0;
+#replacewith
+int currentTab = 0;
+int maxQuestsNum = 0;
+
+// Trade route comparison mod
+string TradeRouteSelectedCity = "";
+string TradeRouteOriginCity = "";
+string TradeRouteDestinationCity = "";
+bool TradeRouteBestTradesMode = false;
+#endreplace
+
+#find
+	SendMessage(&GameInterface, "ls", MSG_INTERFACE_INIT, iniName);
+	SetFontType();
+#replacewith
+	SendMessage(&GameInterface, "ls", MSG_INTERFACE_INIT, iniName);
+	SetFontType();
+
+	// Trade Comparison localisation
+	SetFormatedText("TRADE_ROUTE_ORIGIN_LABEL", GetConvertStr("TC_SetOrigin", "TradeComparison.txt"));
+	SetFormatedText("TRADE_ROUTE_CLEAR_LABEL", GetConvertStr("TC_Clear", "TradeComparison.txt"));
+	SetFormatedText("TRADE_ROUTE_DESTINATION_LABEL", GetConvertStr("TC_SetDestination", "TradeComparison.txt"));
+	SetFormatedText("TRADE_ROUTE_BEST_LABEL", GetConvertStr("TC_FindBestTrades", "TradeComparison.txt"));
+#endreplace
+
+#find
+	SetNodeUsing("TRADEBOOK_SCROLL_CITY", false);
+	SetNodeUsing("TRADEBOOK_TABLE_GOODS", false);
+	SetNodeUsing("TRADEBOOK_SCROLL_GOODS", false);
+}
+// <---
+void HideStatistic()
+#replacewith
+	SetNodeUsing("TRADEBOOK_SCROLL_CITY", false);
+	SetNodeUsing("TRADEBOOK_TABLE_GOODS", false);
+	SetNodeUsing("TRADEBOOK_SCROLL_GOODS", false);
+	SetNodeUsing("TRADE_ROUTE_TABLE_GOODS", false);
+	SetNodeUsing("TRADE_ROUTE_SCROLL_GOODS", false);
+	SetNodeUsing("TRADE_ROUTE_STATUS", false);
+	SetNodeUsing("TRADE_ROUTE_SMUGGLER_NOTE", false);
+	SetNodeUsing("TRADE_ROUTE_ORIGIN_BUTTON", false);
+	SetNodeUsing("TRADE_ROUTE_CLEAR_BUTTON", false);
+	SetNodeUsing("TRADE_ROUTE_DESTINATION_BUTTON", false);
+	SetNodeUsing("TRADE_ROUTE_ORIGIN_LABEL", false);
+	SetNodeUsing("TRADE_ROUTE_CLEAR_LABEL", false);
+	SetNodeUsing("TRADE_ROUTE_DESTINATION_LABEL", false);
+	SetNodeUsing("TRADE_ROUTE_BEST_BUTTON", false);
+	SetNodeUsing("TRADE_ROUTE_BEST_LABEL", false);
+	SetNodeUsing("TRADE_ROUTE_RESULTS_TITLE", false);
+	SetNodeUsing("TRADE_BEST_TABLE_GOODS", false);
+	SetNodeUsing("TRADE_BEST_SCROLL_GOODS", false);
+}
+// <---
+void HideStatistic()
+#endreplace
+
+#find
+				nodName = "I_NATIONS";
+			}
+		break;
+		// belamour клик по кораблику
+		case "TABLE_SHIP_PLACE":
+			if (comName == "click")
+#replacewith
+				nodName = "I_NATIONS";
+			}
+		break;
+		// Trade route comparison controls
+		case "TRADE_ROUTE_ORIGIN_BUTTON":
+			if (comName == "click" || comName == "activate")
+			{
+				TradeRouteSetOrigin();
+				return;
+			}
+		break;
+		case "TRADE_ROUTE_CLEAR_BUTTON":
+			if (comName == "click" || comName == "activate")
+			{
+				TradeRouteClear();
+				return;
+			}
+		break;
+		case "TRADE_ROUTE_DESTINATION_BUTTON":
+			if (comName == "click" || comName == "activate")
+			{
+				TradeRouteSetDestination();
+				return;
+			}
+		break;
+		case "TRADE_ROUTE_BEST_BUTTON":
+			if (comName == "click" || comName == "activate")
+			{
+				TradeRouteFindBestTrades();
+				return;
+			}
+		break;
+
+		// belamour клик по кораблику
+		case "TABLE_SHIP_PLACE":
+			if (comName == "click")
+#endreplace
+
+#find
+	SetNodeUsing("TRADEBOOK_SCROLL_CITY", true);
+	SetNodeUsing("TRADEBOOK_TABLE_GOODS", true);
+	SetNodeUsing("TRADEBOOK_SCROLL_GOODS", true);
+	CurTable = "TRADEBOOK_TABLE_GOODS";
+	CurRow = "tr0";
+	HideQuests();
+	HideCashBook();
+	HideShipPlace();
+#replacewith
+	SetNodeUsing("TRADEBOOK_SCROLL_CITY", true);
+	SetNodeUsing("TRADEBOOK_TABLE_GOODS", true);
+	SetNodeUsing("TRADEBOOK_SCROLL_GOODS", true);
+	SetNodeUsing("TRADE_ROUTE_TABLE_GOODS", false);
+	SetNodeUsing("TRADE_ROUTE_SCROLL_GOODS", false);
+	SetNodeUsing("TRADE_ROUTE_STATUS", true);
+	SetNodeUsing("TRADE_ROUTE_SMUGGLER_NOTE", false);
+	SetNodeUsing("TRADE_ROUTE_ORIGIN_BUTTON", true);
+	SetNodeUsing("TRADE_ROUTE_CLEAR_BUTTON", true);
+	SetNodeUsing("TRADE_ROUTE_DESTINATION_BUTTON", true);
+	SetNodeUsing("TRADE_ROUTE_ORIGIN_LABEL", true);
+	SetNodeUsing("TRADE_ROUTE_CLEAR_LABEL", true);
+	SetNodeUsing("TRADE_ROUTE_DESTINATION_LABEL", true);
+	SetNodeUsing("TRADE_ROUTE_BEST_BUTTON", true);
+	SetNodeUsing("TRADE_ROUTE_BEST_LABEL", true);
+	SetNodeUsing("TRADE_ROUTE_RESULTS_TITLE", false);
+	SetNodeUsing("TRADE_BEST_TABLE_GOODS", false);
+	SetNodeUsing("TRADE_BEST_SCROLL_GOODS", false);
+	CurTable = "TRADEBOOK_TABLE_GOODS";
+	CurRow = "tr0";
+	TradeRouteUpdateStatus();
+	TradeRouteRefreshGoods();
+	HideQuests();
+	HideCashBook();
+	HideShipPlace();
+#endreplace
+
+#find
+//	NullSelectTable("TRADEBOOK_TABLE_GOODS");
+	if (CurTable == "TRADEBOOK_TABLE_CITY")
+	{
+		TradebookFillPriceList("TRADEBOOK_TABLE_GOODS", GameInterface.(CurTable).(CurRow).UserData.CityID);
+	}
+	// <---
+}
+#replacewith
+//	NullSelectTable("TRADEBOOK_TABLE_GOODS");
+	if (CurTable == "TRADEBOOK_TABLE_CITY")
+	{
+		TradeRouteSelectedCity = GameInterface.(CurTable).(CurRow).UserData.CityID;
+		TradeRouteUpdateStatus();
+		TradeRouteRefreshGoods();
+	}
+	// <---
+}
+#endreplace
+
+#find
+
+// tradebook --->
+
+//  таблица: город, местоположение, актуальность
+void TradebookFillPriceListTown(string _tabName)
+{
+#replacewith
+// tradebook --->
+
+void TradeRouteUpdateStatus()
+{
+	string originName = "-";
+	string destinationName = "-";
+	string selectedName = "-";
+
+	if (TradeRouteOriginCity != "") originName = GetConvertStr(TradeRouteOriginCity + " Town", "LocLables.txt");
+	if (TradeRouteDestinationCity != "") destinationName = GetConvertStr(TradeRouteDestinationCity + " Town", "LocLables.txt");
+	if (TradeRouteSelectedCity != "") selectedName = GetConvertStr(TradeRouteSelectedCity + " Town", "LocLables.txt");
+
+	if (TradeRouteBestTradesMode && TradeRouteOriginCity != "")
+	{
+		SetFormatedText("TRADE_ROUTE_STATUS", GetConvertStr("TC_BestTradesFrom", "TradeComparison.txt") + ": " + originName);
+		return;
+	}
+
+	SetFormatedText("TRADE_ROUTE_STATUS", GetConvertStr("TC_Selected", "TradeComparison.txt") + ": " + selectedName + "   " + GetConvertStr("TC_Route", "TradeComparison.txt") + ": " + originName + " > " + destinationName);
+}
+
+void TradeRouteRefreshGoods()
+{
+	if (TradeRouteBestTradesMode && TradeRouteOriginCity != "")
+	{
+		SetNodeUsing("TRADE_ROUTE_SMUGGLER_NOTE", false);
+		SetNodeUsing("TRADEBOOK_TABLE_GOODS", false);
+		SetNodeUsing("TRADEBOOK_SCROLL_GOODS", false);
+		SetNodeUsing("TRADE_ROUTE_TABLE_GOODS", false);
+		SetNodeUsing("TRADE_ROUTE_SCROLL_GOODS", false);
+		SetNodeUsing("TRADE_BEST_TABLE_GOODS", true);
+		SetNodeUsing("TRADE_BEST_SCROLL_GOODS", true);
+		SetNodeUsing("TRADE_ROUTE_RESULTS_TITLE", true);
+		TradeRouteFillBestTrades("TRADE_BEST_TABLE_GOODS", TradeRouteOriginCity);
+	}
+	else if (TradeRouteOriginCity != "" && TradeRouteDestinationCity != "")
+	{
+		SetNodeUsing("TRADE_ROUTE_SMUGGLER_NOTE", false);
+		SetNodeUsing("TRADEBOOK_TABLE_GOODS", false);
+		SetNodeUsing("TRADEBOOK_SCROLL_GOODS", false);
+		SetNodeUsing("TRADE_BEST_TABLE_GOODS", false);
+		SetNodeUsing("TRADE_BEST_SCROLL_GOODS", false);
+		SetNodeUsing("TRADE_ROUTE_RESULTS_TITLE", false);
+		SetNodeUsing("TRADE_ROUTE_TABLE_GOODS", true);
+		SetNodeUsing("TRADE_ROUTE_SCROLL_GOODS", true);
+		TradeRouteFillComparison("TRADE_ROUTE_TABLE_GOODS", TradeRouteOriginCity, TradeRouteDestinationCity);
+	}
+	else
+	{
+		SetNodeUsing("TRADE_ROUTE_SMUGGLER_NOTE", false);
+		SetNodeUsing("TRADE_ROUTE_TABLE_GOODS", false);
+		SetNodeUsing("TRADE_ROUTE_SCROLL_GOODS", false);
+		SetNodeUsing("TRADE_BEST_TABLE_GOODS", false);
+		SetNodeUsing("TRADE_BEST_SCROLL_GOODS", false);
+		SetNodeUsing("TRADE_ROUTE_RESULTS_TITLE", false);
+		SetNodeUsing("TRADEBOOK_TABLE_GOODS", true);
+		SetNodeUsing("TRADEBOOK_SCROLL_GOODS", true);
+		if (TradeRouteSelectedCity != "") TradebookFillPriceList("TRADEBOOK_TABLE_GOODS", TradeRouteSelectedCity);
+	}
+}
+
+void TradeRouteSetOrigin()
+{
+	if (TradeRouteSelectedCity == "") return;
+	TradeRouteBestTradesMode = false;
+	TradeRouteOriginCity = TradeRouteSelectedCity;
+	TradeRouteUpdateStatus();
+	TradeRouteRefreshGoods();
+}
+
+void TradeRouteSetDestination()
+{
+	if (TradeRouteSelectedCity == "") return;
+	TradeRouteBestTradesMode = false;
+	TradeRouteDestinationCity = TradeRouteSelectedCity;
+	TradeRouteUpdateStatus();
+	TradeRouteRefreshGoods();
+}
+
+void TradeRouteFindBestTrades()
+{
+	if (TradeRouteOriginCity == "")
+	{
+		SetFormatedText("TRADE_ROUTE_STATUS", GetConvertStr("TC_SetOriginBeforeBest", "TradeComparison.txt"));
+		return;
+	}
+
+	TradeRouteBestTradesMode = true;
+	TradeRouteUpdateStatus();
+	TradeRouteRefreshGoods();
+}
+
+void TradeRouteClear()
+{
+	TradeRouteBestTradesMode = false;
+	TradeRouteOriginCity = "";
+	TradeRouteDestinationCity = "";
+	TradeRouteUpdateStatus();
+	TradeRouteRefreshGoods();
+}
+
+//  таблица: город, местоположение, актуальность
+void TradebookFillPriceListTown(string _tabName)
+{
+#endreplace
+
+#find
+		}
+	}
+	Table_UpdateWindow(_tabName);
+	TradebookFillPriceList("TRADEBOOK_TABLE_GOODS", firstId);
+}
+
+#replacewith
+		}
+	}
+	Table_UpdateWindow(_tabName);
+	TradeRouteSelectedCity = firstId;
+	TradeRouteUpdateStatus();
+	TradebookFillPriceList("TRADEBOOK_TABLE_GOODS", firstId);
+}
+
+#endreplace
+
+#find
+		Table_UpdateWindow(_tabName);
+	}
+}
+// <---
+void SetFontType()
+{
+#replacewith
+		Table_UpdateWindow(_tabName);
+	}
+}
+
+void TradeRouteFillComparison(string _tabName, string originCity, string destinationCity)
+{
+	string sGoods, row;
+	int i, n, originBuy, destinationSell, profit, iColor;
+	float profitPerWeight;
+	bool originContraband, destinationContraband, smugglerTradeFound;
+	ref nulChr;
+	nulChr = &NullCharacter;
+
+	DeleteAttribute(&GameInterface, _tabName);
+	GameInterface.(_tabName).select = 0;
+	GameInterface.(_tabName).hr.td1.str = XI_ConvertString("Good name");
+	GameInterface.(_tabName).hr.td1.line_space_modifier = 0.8;
+	GameInterface.(_tabName).hr.td2.str = GetConvertStr("TC_Type", "TradeComparison.txt");
+	GameInterface.(_tabName).hr.td2.line_space_modifier = 0.8;
+	GameInterface.(_tabName).hr.td3.str = GetConvertStr("TC_OriginBuy", "TradeComparison.txt");
+	GameInterface.(_tabName).hr.td3.line_space_modifier = 0.8;
+	GameInterface.(_tabName).hr.td4.str = GetConvertStr("TC_DestinationSell", "TradeComparison.txt");
+	GameInterface.(_tabName).hr.td4.line_space_modifier = 0.8;
+	GameInterface.(_tabName).hr.td5.str = GetConvertStr("TC_Profit", "TradeComparison.txt");
+	GameInterface.(_tabName).hr.td5.line_space_modifier = 0.8;
+	GameInterface.(_tabName).hr.td6.str = GetConvertStr("TC_ProfitWeight", "TradeComparison.txt");
+	GameInterface.(_tabName).hr.td6.line_space_modifier = 0.8;
+
+	smugglerTradeFound = false;
+	n = 1;
+	for (i = 0; i < GOODS_QUANTITY; i++)
+	{
+		if (i == 36) break;
+		sGoods = "Gidx" + i;
+		if (i == GOOD_PINCTADA)
+		{
+			if (!CheckAttribute(nulChr, "PriceList." + originCity + "." + sGoods + ".Buy")) continue;
+			if (!CheckAttribute(nulChr, "PriceList." + destinationCity + "." + sGoods + ".Sell")) continue;
+		}
+
+		row = "tr" + n;
+		GameInterface.(_tabName).(row).UserData.ID = Goods[i].name;
+		GameInterface.(_tabName).(row).UserData.IDX = i;
+		GameInterface.(_tabName).(row).td1.icon.group = "GOODS";
+		GameInterface.(_tabName).(row).td1.icon.image = Goods[i].name;
+		GameInterface.(_tabName).(row).td1.icon.offset = "5, 0";
+		GameInterface.(_tabName).(row).td1.icon.width = 21;
+		GameInterface.(_tabName).(row).td1.icon.height = 21;
+		GameInterface.(_tabName).(row).td1.textoffset = "40,0";
+		GameInterface.(_tabName).(row).td1.str = XI_ConvertString(Goods[i].name);
+
+		originContraband = false;
+		destinationContraband = false;
+
+		if (CheckAttribute(nulChr, "PriceList." + originCity + "." + sGoods + ".TradeType"))
+		{
+			GameInterface.(_tabName).(row).td2.icon.group = "TRADE_TYPE";
+			GameInterface.(_tabName).(row).td2.icon.image = "ico_" + nulChr.PriceList.(originCity).(sGoods).TradeType;
+			GameInterface.(_tabName).(row).td2.icon.offset = "4,2";
+			GameInterface.(_tabName).(row).td2.icon.width = 11;
+			GameInterface.(_tabName).(row).td2.icon.height = 16;
+			if (sti(nulChr.PriceList.(originCity).(sGoods).TradeType) == TRADE_TYPE_CONTRABAND) originContraband = true;
+		}
+
+		// If either end is contraband, keep the X in the Type column. The price itself is still
+		// useful because it represents a smuggler trade, so the affected buy/sell price is marked with an asterisk.
+		if (CheckAttribute(nulChr, "PriceList." + destinationCity + "." + sGoods + ".TradeType"))
+		{
+			if (sti(nulChr.PriceList.(destinationCity).(sGoods).TradeType) == TRADE_TYPE_CONTRABAND)
+			{
+				destinationContraband = true;
+				GameInterface.(_tabName).(row).td2.icon.group = "TRADE_TYPE";
+				GameInterface.(_tabName).(row).td2.icon.image = "ico_" + nulChr.PriceList.(destinationCity).(sGoods).TradeType;
+				GameInterface.(_tabName).(row).td2.icon.offset = "4,2";
+				GameInterface.(_tabName).(row).td2.icon.width = 11;
+				GameInterface.(_tabName).(row).td2.icon.height = 16;
+			}
+		}
+
+		if (originContraband || destinationContraband) smugglerTradeFound = true;
+
+		if (CheckAttribute(nulChr, "PriceList." + originCity + "." + sGoods + ".Buy") && CheckAttribute(nulChr, "PriceList." + destinationCity + "." + sGoods + ".Sell"))
+		{
+			originBuy = sti(nulChr.PriceList.(originCity).(sGoods).Buy);
+			destinationSell = sti(nulChr.PriceList.(destinationCity).(sGoods).Sell);
+			profit = destinationSell - originBuy;
+			profitPerWeight = 0.0;
+			if (stf(Goods[i].Weight) > 0.0) profitPerWeight = MakeFloat(profit) / stf(Goods[i].Weight);
+
+			GameInterface.(_tabName).(row).td3.str = originBuy;
+			GameInterface.(_tabName).(row).td4.str = destinationSell;
+			if (originContraband) GameInterface.(_tabName).(row).td3.str = originBuy + "*";
+			if (destinationContraband) GameInterface.(_tabName).(row).td4.str = destinationSell + "*";
+			GameInterface.(_tabName).(row).td5.str = profit;
+			GameInterface.(_tabName).(row).td6.str = FloatToString(profitPerWeight, 1);
+
+			iColor = argb(255, 80, 80, 80);
+			if (profit > 0) iColor = argb(255, 0, 120, 0);
+			if (profit < 0) iColor = argb(255, 160, 0, 0);
+			GameInterface.(_tabName).(row).td5.color = iColor;
+			GameInterface.(_tabName).(row).td6.color = iColor;
+		}
+		else
+		{
+			if (CheckAttribute(nulChr, "PriceList." + originCity + "." + sGoods + ".Buy"))
+				GameInterface.(_tabName).(row).td3.str = nulChr.PriceList.(originCity).(sGoods).Buy;
+			else
+				GameInterface.(_tabName).(row).td3.str = "???";
+
+			if (CheckAttribute(nulChr, "PriceList." + destinationCity + "." + sGoods + ".Sell"))
+				GameInterface.(_tabName).(row).td4.str = nulChr.PriceList.(destinationCity).(sGoods).Sell;
+			else
+				GameInterface.(_tabName).(row).td4.str = "???";
+
+			if (originContraband) GameInterface.(_tabName).(row).td3.str = GameInterface.(_tabName).(row).td3.str + "*";
+			if (destinationContraband) GameInterface.(_tabName).(row).td4.str = GameInterface.(_tabName).(row).td4.str + "*";
+			GameInterface.(_tabName).(row).td5.str = "???";
+			GameInterface.(_tabName).(row).td6.str = "???";
+		}
+		n++;
+	}
+	Table_UpdateWindow(_tabName);
+
+	if (smugglerTradeFound)
+	{
+		SetFormatedText("TRADE_ROUTE_SMUGGLER_NOTE", GetConvertStr("TC_SmugglerPriceNote", "TradeComparison.txt"));
+		SetNodeUsing("TRADE_ROUTE_SMUGGLER_NOTE", true);
+	}
+	else
+	{
+		SetNodeUsing("TRADE_ROUTE_SMUGGLER_NOTE", false);
+	}
+}
+
+void TradeRouteFillBestTrades(string _tabName, string originCity)
+{
+	string sGoods, row, cityId, slot, fromSlot, toSlot, destinationCity, originName;
+	int i, j, k, n, cn, topCount, insertPos, originBuy, destinationSell, profit, goodIndex, iColor;
+	float profitPerWeight;
+	ref nulChr;
+	aref rootItems, curItem;
+	object topTrades;
+	nulChr = &NullCharacter;
+
+	DeleteAttribute(&GameInterface, _tabName);
+	GameInterface.(_tabName).select = 0;
+	GameInterface.(_tabName).hr.td1.str = XI_ConvertString("Good name");
+	GameInterface.(_tabName).hr.td1.line_space_modifier = 0.8;
+	GameInterface.(_tabName).hr.td2.str = GetConvertStr("TC_Destination", "TradeComparison.txt");
+	GameInterface.(_tabName).hr.td2.line_space_modifier = 0.8;
+	GameInterface.(_tabName).hr.td3.str = GetConvertStr("TC_OriginBuy", "TradeComparison.txt");
+	GameInterface.(_tabName).hr.td3.line_space_modifier = 0.8;
+	GameInterface.(_tabName).hr.td4.str = GetConvertStr("TC_DestinationSell", "TradeComparison.txt");
+	GameInterface.(_tabName).hr.td4.line_space_modifier = 0.8;
+	GameInterface.(_tabName).hr.td5.str = GetConvertStr("TC_Profit", "TradeComparison.txt");
+	GameInterface.(_tabName).hr.td5.line_space_modifier = 0.8;
+	GameInterface.(_tabName).hr.td6.str = GetConvertStr("TC_ProfitWeight", "TradeComparison.txt");
+	GameInterface.(_tabName).hr.td6.line_space_modifier = 0.8;
+
+	originName = GetConvertStr(originCity + " Town", "LocLables.txt");
+	SetFormatedText("TRADE_ROUTE_RESULTS_TITLE", GetConvertStr("TC_BestTradesFrom", "TradeComparison.txt") + ": " + originName);
+
+	makearef(rootItems, nulChr.PriceList);
+	topCount = 0;
+
+	for (j = 0; j < GetAttributesNum(rootItems); j++)
+	{
+		curItem = GetAttributeN(rootItems, j);
+		cityId = GetAttributeName(curItem);
+		if (cityId == originCity) continue;
+
+		cn = FindColony(cityId);
+		if (cn == -1) continue;
+
+		for (i = 0; i < GOODS_QUANTITY; i++)
+		{
+			if (i == 36) break;
+			sGoods = "Gidx" + i;
+
+			if (!CheckAttribute(nulChr, "PriceList." + originCity + "." + sGoods + ".Buy")) continue;
+			if (!CheckAttribute(nulChr, "PriceList." + cityId + "." + sGoods + ".Sell")) continue;
+
+			if (CheckAttribute(nulChr, "PriceList." + originCity + "." + sGoods + ".TradeType"))
+			{
+				if (sti(nulChr.PriceList.(originCity).(sGoods).TradeType) == TRADE_TYPE_CONTRABAND) continue;
+			}
+			if (CheckAttribute(nulChr, "PriceList." + cityId + "." + sGoods + ".TradeType"))
+			{
+				if (sti(nulChr.PriceList.(cityId).(sGoods).TradeType) == TRADE_TYPE_CONTRABAND) continue;
+			}
+
+			originBuy = sti(nulChr.PriceList.(originCity).(sGoods).Buy);
+			destinationSell = sti(nulChr.PriceList.(cityId).(sGoods).Sell);
+			profit = destinationSell - originBuy;
+			if (profit <= 0) continue;
+			if (stf(Goods[i].Weight) <= 0.0) continue;
+
+			profitPerWeight = MakeFloat(profit) / stf(Goods[i].Weight);
+			insertPos = topCount;
+			for (k = 0; k < topCount; k++)
+			{
+				slot = "t" + k;
+				if (profitPerWeight > stf(topTrades.(slot).ProfitPerWeight))
+				{
+					insertPos = k;
+					break;
+				}
+			}
+
+			if (insertPos < 16)
+			{
+				if (topCount < 16) topCount++;
+				for (k = topCount - 1; k > insertPos; k--)
+				{
+					toSlot = "t" + k;
+					fromSlot = "t" + (k - 1);
+					topTrades.(toSlot).GoodIndex = topTrades.(fromSlot).GoodIndex;
+					topTrades.(toSlot).DestinationCity = topTrades.(fromSlot).DestinationCity;
+					topTrades.(toSlot).OriginBuy = topTrades.(fromSlot).OriginBuy;
+					topTrades.(toSlot).DestinationSell = topTrades.(fromSlot).DestinationSell;
+					topTrades.(toSlot).Profit = topTrades.(fromSlot).Profit;
+					topTrades.(toSlot).ProfitPerWeight = topTrades.(fromSlot).ProfitPerWeight;
+				}
+
+				slot = "t" + insertPos;
+				topTrades.(slot).GoodIndex = i;
+				topTrades.(slot).DestinationCity = cityId;
+				topTrades.(slot).OriginBuy = originBuy;
+				topTrades.(slot).DestinationSell = destinationSell;
+				topTrades.(slot).Profit = profit;
+				topTrades.(slot).ProfitPerWeight = profitPerWeight;
+			}
+		}
+	}
+
+	n = 1;
+	for (k = 0; k < topCount; k++)
+	{
+		slot = "t" + k;
+		goodIndex = sti(topTrades.(slot).GoodIndex);
+		destinationCity = topTrades.(slot).DestinationCity;
+		row = "tr" + n;
+
+		GameInterface.(_tabName).(row).UserData.ID = Goods[goodIndex].name;
+		GameInterface.(_tabName).(row).UserData.IDX = goodIndex;
+		GameInterface.(_tabName).(row).UserData.DestinationCity = destinationCity;
+		GameInterface.(_tabName).(row).td1.icon.group = "GOODS";
+		GameInterface.(_tabName).(row).td1.icon.image = Goods[goodIndex].name;
+		GameInterface.(_tabName).(row).td1.icon.offset = "3,0";
+		GameInterface.(_tabName).(row).td1.icon.width = 18;
+		GameInterface.(_tabName).(row).td1.icon.height = 18;
+		GameInterface.(_tabName).(row).td1.textoffset = "30,0";
+		GameInterface.(_tabName).(row).td1.str = XI_ConvertString(Goods[goodIndex].name);
+		GameInterface.(_tabName).(row).td1.scale = 0.66;
+		GameInterface.(_tabName).(row).td2.str = GetConvertStr(destinationCity + " Town", "LocLables.txt");
+		GameInterface.(_tabName).(row).td2.scale = 0.60;
+		GameInterface.(_tabName).(row).td3.str = topTrades.(slot).OriginBuy;
+		GameInterface.(_tabName).(row).td4.str = topTrades.(slot).DestinationSell;
+		GameInterface.(_tabName).(row).td5.str = topTrades.(slot).Profit;
+		GameInterface.(_tabName).(row).td6.str = FloatToString(stf(topTrades.(slot).ProfitPerWeight), 1);
+
+		iColor = argb(255, 0, 120, 0);
+		GameInterface.(_tabName).(row).td5.color = iColor;
+		GameInterface.(_tabName).(row).td6.color = iColor;
+		n++;
+	}
+
+	Table_UpdateWindow(_tabName);
+	if (topCount == 0)
+	{
+		SetFormatedText("TRADE_ROUTE_STATUS", GetConvertStr("TC_NoProfitableTrades", "TradeComparison.txt") + ": " + originName);
+	}
+}
+// <---
+void SetFontType()
+{
+#endreplace
+
+#find
+	if (sControl == "TABLE_CITY") SortTableStoreCity(iColumn, false, sControl);
+	if (sControl == "TABLE_GOODS") SortStoreTable(iColumn, false, sControl);
+	if (sControl == "TRADEBOOK_TABLE_CITY") SortTableCity(iColumn, false, sControl);
+	if (sControl == "TRADEBOOK_TABLE_GOODS") SortGoodsTable(iColumn, false, sControl);
+	if (sControl == "TABLE_CREDIT") SortBankTable(iColumn, false, sControl);
+#replacewith
+	if (sControl == "TABLE_CITY") SortTableStoreCity(iColumn, false, sControl);
+	if (sControl == "TABLE_GOODS") SortStoreTable(iColumn, false, sControl);
+	if (sControl == "TRADEBOOK_TABLE_CITY") SortTableCity(iColumn, false, sControl);
+	if (sControl == "TRADEBOOK_TABLE_GOODS") SortGoodsTable(iColumn, false, sControl);
+	if (sControl == "TRADE_ROUTE_TABLE_GOODS") SortTradeRouteTable(iColumn, false, sControl);
+	if (sControl == "TRADE_BEST_TABLE_GOODS") SortBestTradeTable(iColumn, false, sControl);
+	if (sControl == "TABLE_CREDIT") SortBankTable(iColumn, false, sControl);
+#endreplace
+
+#find
+void SortGoodsTable(int column, bool preserveState, string tableName)
+{
+	string datatype = "integer";
+	switch (column)
+	{
+		case 1: datatype = "string"; break;
+		case 2: datatype = "intIcon"; break;
+	}
+
+	QoLSortTable(tableName, column, datatype, preserveState, 4);
+}
+
+void SortBankTable(int column, bool preserveState, string tableName)
+#replacewith
+void SortGoodsTable(int column, bool preserveState, string tableName)
+{
+	string datatype = "integer";
+	switch (column)
+	{
+		case 1: datatype = "string"; break;
+		case 2: datatype = "intIcon"; break;
+	}
+
+	QoLSortTable(tableName, column, datatype, preserveState, 4);
+}
+
+void SortTradeRouteTable(int column, bool preserveState, string tableName)
+{
+	string datatype = "integer";
+	switch (column)
+	{
+		case 1: datatype = "string"; break;
+		case 2: datatype = "intIcon"; break;
+		case 6: datatype = "float"; break;
+	}
+
+	QoLSortTable(tableName, column, datatype, preserveState, 4);
+}
+
+void SortBestTradeTable(int column, bool preserveState, string tableName)
+{
+	string datatype = "integer";
+	switch (column)
+	{
+		case 1: datatype = "string"; break;
+		case 2: datatype = "string"; break;
+		case 6: datatype = "float"; break;
+	}
+
+	QoLSortTable(tableName, column, datatype, preserveState, 4);
+}
+
+void SortBankTable(int column, bool preserveState, string tableName)
+#endreplace
+
+#find
+	GameInterface.(_tabName).hr.td1.str = XI_ConvertString("Good name");
+	GameInterface.(_tabName).hr.td1.line_space_modifier = 0.8;
+	GameInterface.(_tabName).hr.td2.str = XI_ConvertString("Name");
+	GameInterface.(_tabName).hr.td2.line_space_modifier = 0.8;
+	GameInterface.(_tabName).hr.td3.str = XI_ConvertString("Price sell");
+	GameInterface.(_tabName).hr.td3.line_space_modifier = 0.8;
+#replacewith
+	GameInterface.(_tabName).hr.td1.str = XI_ConvertString("Good name");
+	GameInterface.(_tabName).hr.td1.line_space_modifier = 0.8;
+	GameInterface.(_tabName).hr.td2.str = GetConvertStr("TC_Type", "TradeComparison.txt");
+	GameInterface.(_tabName).hr.td2.line_space_modifier = 0.8;
+	GameInterface.(_tabName).hr.td3.str = XI_ConvertString("Price sell");
+	GameInterface.(_tabName).hr.td3.line_space_modifier = 0.8;
+#endreplace

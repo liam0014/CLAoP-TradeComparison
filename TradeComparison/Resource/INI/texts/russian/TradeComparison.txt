@@ -1,0 +1,16 @@
+TC_SetOrigin {Откуда}
+TC_Clear {Сброс}
+TC_SetDestination {Куда}
+TC_Selected {Выбрано}
+TC_Route {Маршрут}
+TC_Type {Тип}
+TC_OriginBuy {Покупка}
+TC_DestinationSell {Продажа}
+TC_Profit {Прибыль}
+TC_ProfitWeight {Приб./вес}
+TC_FindBestTrades {Лучшие сделки}
+TC_Destination {Назначение}
+TC_BestTradesFrom {Лучшие сделки из}
+TC_SetOriginBeforeBest {Сначала задайте отправление перед поиском лучших сделок}
+TC_NoProfitableTrades {Нет известных прибыльных сделок из}
+TC_SmugglerPriceNote {* = Требуется контрабандист}

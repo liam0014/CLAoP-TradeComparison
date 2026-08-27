@@ -1,0 +1,16 @@
+TC_SetOrigin {Origem}
+TC_Clear {Limpar}
+TC_SetDestination {Destino}
+TC_Selected {Selecionado}
+TC_Route {Rota}
+TC_Type {Tipo}
+TC_OriginBuy {Compra orig.}
+TC_DestinationSell {Venda dest.}
+TC_Profit {Lucro}
+TC_ProfitWeight {Lucro/Peso}
+TC_FindBestTrades {Melhores negócios}
+TC_Destination {Destino}
+TC_BestTradesFrom {Melhores negócios de}
+TC_SetOriginBeforeBest {Defina primeiro a origem antes de procurar os melhores negócios}
+TC_NoProfitableTrades {Nenhum negócio lucrativo conhecido de}
+TC_SmugglerPriceNote {* = Contrabandista necessário}

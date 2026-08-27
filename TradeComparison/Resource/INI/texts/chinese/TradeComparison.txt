@@ -1,0 +1,16 @@
+TC_SetOrigin {设为起点}
+TC_Clear {清除}
+TC_SetDestination {设为终点}
+TC_Selected {已选}
+TC_Route {路线}
+TC_Type {类型}
+TC_OriginBuy {起点买价}
+TC_DestinationSell {终点卖价}
+TC_Profit {利润}
+TC_ProfitWeight {利润/重量}
+TC_FindBestTrades {查找最佳贸易}
+TC_Destination {目的港}
+TC_BestTradesFrom {最佳贸易起点}
+TC_SetOriginBeforeBest {请先设置起点，再查找最佳贸易}
+TC_NoProfitableTrades {未找到已知的盈利贸易，起点}
+TC_SmugglerPriceNote {* = 需要走私商}
