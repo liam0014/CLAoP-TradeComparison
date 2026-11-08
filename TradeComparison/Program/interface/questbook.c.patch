@@ -330,9 +330,8 @@ void TradeRouteFillComparison(string _tabName, string originCity, string destina
 
 	smugglerTradeFound = false;
 	n = 1;
-	for (i = 0; i < GOODS_QUANTITY; i++)
+	for (i = 0; i < GOOD_CANNON_3; i++)
 	{
-		if (i == 36) break;
 		sGoods = "Gidx" + i;
 		if (i == GOOD_PINCTADA)
 		{
@@ -474,9 +473,8 @@ void TradeRouteFillBestTrades(string _tabName, string originCity)
 		cn = FindColony(cityId);
 		if (cn == -1) continue;
 
-		for (i = 0; i < GOODS_QUANTITY; i++)
+		for (i = 0; i < GOOD_CANNON_3; i++)
 		{
-			if (i == 36) break;
 			sGoods = "Gidx" + i;
 
 			if (!CheckAttribute(nulChr, "PriceList." + originCity + "." + sGoods + ".Buy")) continue;
