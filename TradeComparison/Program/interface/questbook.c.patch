@@ -344,10 +344,10 @@ void TradeRouteFillComparison(string _tabName, string originCity, string destina
 		GameInterface.(_tabName).(row).UserData.IDX = i;
 		GameInterface.(_tabName).(row).td1.icon.group = "GOODS";
 		GameInterface.(_tabName).(row).td1.icon.image = Goods[i].name;
-		GameInterface.(_tabName).(row).td1.icon.offset = "5, 0";
-		GameInterface.(_tabName).(row).td1.icon.width = 21;
-		GameInterface.(_tabName).(row).td1.icon.height = 21;
-		GameInterface.(_tabName).(row).td1.textoffset = "40,0";
+		GameInterface.(_tabName).(row).td1.icon.offset = "9, 0";
+		GameInterface.(_tabName).(row).td1.icon.width = 37;
+		GameInterface.(_tabName).(row).td1.icon.height = 37;
+		GameInterface.(_tabName).(row).td1.textoffset = "72,0";
 		GameInterface.(_tabName).(row).td1.str = XI_ConvertString(Goods[i].name);
 
 		originContraband = false;
@@ -357,9 +357,9 @@ void TradeRouteFillComparison(string _tabName, string originCity, string destina
 		{
 			GameInterface.(_tabName).(row).td2.icon.group = "TRADE_TYPE";
 			GameInterface.(_tabName).(row).td2.icon.image = "ico_" + nulChr.PriceList.(originCity).(sGoods).TradeType;
-			GameInterface.(_tabName).(row).td2.icon.offset = "4,2";
-			GameInterface.(_tabName).(row).td2.icon.width = 11;
-			GameInterface.(_tabName).(row).td2.icon.height = 16;
+			GameInterface.(_tabName).(row).td2.icon.offset = "7,3";
+			GameInterface.(_tabName).(row).td2.icon.width = 19;
+			GameInterface.(_tabName).(row).td2.icon.height = 28;
 			if (sti(nulChr.PriceList.(originCity).(sGoods).TradeType) == TRADE_TYPE_CONTRABAND) originContraband = true;
 		}
 
@@ -372,9 +372,9 @@ void TradeRouteFillComparison(string _tabName, string originCity, string destina
 				destinationContraband = true;
 				GameInterface.(_tabName).(row).td2.icon.group = "TRADE_TYPE";
 				GameInterface.(_tabName).(row).td2.icon.image = "ico_" + nulChr.PriceList.(destinationCity).(sGoods).TradeType;
-				GameInterface.(_tabName).(row).td2.icon.offset = "4,2";
-				GameInterface.(_tabName).(row).td2.icon.width = 11;
-				GameInterface.(_tabName).(row).td2.icon.height = 16;
+				GameInterface.(_tabName).(row).td2.icon.offset = "7,3";
+				GameInterface.(_tabName).(row).td2.icon.width = 19;
+				GameInterface.(_tabName).(row).td2.icon.height = 28;
 			}
 		}
 
@@ -546,14 +546,14 @@ void TradeRouteFillBestTrades(string _tabName, string originCity)
 		GameInterface.(_tabName).(row).UserData.DestinationCity = destinationCity;
 		GameInterface.(_tabName).(row).td1.icon.group = "GOODS";
 		GameInterface.(_tabName).(row).td1.icon.image = Goods[goodIndex].name;
-		GameInterface.(_tabName).(row).td1.icon.offset = "3,0";
-		GameInterface.(_tabName).(row).td1.icon.width = 18;
-		GameInterface.(_tabName).(row).td1.icon.height = 18;
-		GameInterface.(_tabName).(row).td1.textoffset = "30,0";
+		GameInterface.(_tabName).(row).td1.icon.offset = "5,0";
+		GameInterface.(_tabName).(row).td1.icon.width = 32;
+		GameInterface.(_tabName).(row).td1.icon.height = 32;
+		GameInterface.(_tabName).(row).td1.textoffset = "54,0";
 		GameInterface.(_tabName).(row).td1.str = XI_ConvertString(Goods[goodIndex].name);
-		GameInterface.(_tabName).(row).td1.scale = 0.66;
+		GameInterface.(_tabName).(row).td1.scale = 1.188;
 		GameInterface.(_tabName).(row).td2.str = GetConvertStr(destinationCity + " Town", "LocLables.txt");
-		GameInterface.(_tabName).(row).td2.scale = 0.60;
+		GameInterface.(_tabName).(row).td2.scale = 1.08;
 		GameInterface.(_tabName).(row).td3.str = topTrades.(slot).OriginBuy;
 		GameInterface.(_tabName).(row).td4.str = topTrades.(slot).DestinationSell;
 		GameInterface.(_tabName).(row).td5.str = topTrades.(slot).Profit;
