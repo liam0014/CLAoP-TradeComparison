@@ -33,7 +33,7 @@ item = 503,FORMATEDTEXT,TRADE_ROUTE_BEST_LABEL
 command = rclick,select:TRADEBOOK_TABLE_CITY,event:ShowInfoWindow
 command = upstep
 command = downstep
-position = 33,100,338,511
+position = 298,180,848,919
 backimage = piclist=BLANK, picname=BLANK, color=(235,128,128,128)
 selectimage = piclist=le_icons, picname=selectbar, color=(225,128,128,128)
 scroller = TRADEBOOK_SCROLL_CITY
@@ -45,7 +45,7 @@ hlineheight = 1
 command = rclick,select:TRADEBOOK_TABLE_CITY,event:ShowInfoWindow
 command = upstep
 command = downstep
-position = 33,100,338,432
+position = 298,180,848,777
 backimage = piclist=BLANK, picname=BLANK, color=(235,128,128,128)
 selectimage = piclist=le_icons, picname=selectbar, color=(225,128,128,128)
 scroller = TRADEBOOK_SCROLL_CITY
@@ -59,7 +59,7 @@ hlineheight = 1
 command = deactivate,event:exitCancel
 command = downstep
 command = upstep
-position = 377,125,391,508
+position = 918,225,943,914
 ownedcontrol = TRADEBOOK_TABLE_CITY
 
 [TRADEBOOK_TABLE_GOODS]
@@ -68,90 +68,90 @@ command = deactivate,event:exitCancel
 command = deactivate,event:exitCancel
 command = downstep
 command = upstep
-position = 377,125,391,432
+position = 918,225,943,777
 ownedcontrol = TRADEBOOK_TABLE_CITY
 
 [TRADE_ROUTE_STATUS]
-position = 33,435,391,458
+position = 298,783,943,824
 font = interface_quest_textn
-fontScale = 0.60
-lineSpace = 10
+fontScale = 1.08
+lineSpace = 18
 alignment = center
 bShowGlowCursor = 0
 
 [TRADE_ROUTE_SMUGGLER_NOTE]
-position = 422,510,755,532
+position = 999,918,1599,957
 font = interface_quest_textn
-fontScale = 0.60
-lineSpace = 10
+fontScale = 1.08
+lineSpace = 18
 alignment = center
 bShowGlowCursor = 0
 
 [TRADE_ROUTE_ORIGIN_BUTTON]
-position = 33,463,155,490
+position = 298,833,519,882
 command = activate
 command = click
 command = deactivate,event:exitCancel
 glowoffset = 0,0
 
 [TRADE_ROUTE_CLEAR_BUTTON]
-position = 160,463,255,490
+position = 528,833,699,882
 command = activate
 command = click
 command = deactivate,event:exitCancel
 glowoffset = 0,0
 
 [TRADE_ROUTE_DESTINATION_BUTTON]
-position = 260,463,391,490
+position = 708,833,943,882
 command = activate
 command = click
 command = deactivate,event:exitCancel
 glowoffset = 0,0
 
 [TRADE_ROUTE_ORIGIN_LABEL]
-position = 33,468,155,488
+position = 298,842,519,878
 font = interface_button
-fontScale = 0.75
-lineSpace = 10
+fontScale = 1.35
+lineSpace = 18
 alignment = center
 bShowGlowCursor = 0
 
 [TRADE_ROUTE_CLEAR_LABEL]
-position = 160,468,255,488
+position = 528,842,699,878
 font = interface_button
-fontScale = 0.75
-lineSpace = 10
+fontScale = 1.35
+lineSpace = 18
 alignment = center
 bShowGlowCursor = 0
 
 [TRADE_ROUTE_DESTINATION_LABEL]
-position = 260,468,391,488
+position = 708,842,943,878
 font = interface_button
-fontScale = 0.75
-lineSpace = 10
+fontScale = 1.35
+lineSpace = 18
 alignment = center
 bShowGlowCursor = 0
 
 [TRADE_ROUTE_BEST_BUTTON]
-position = 33,495,391,522
+position = 298,891,943,939
 command = activate
 command = click
 command = deactivate,event:exitCancel
 glowoffset = 0,0
 
 [TRADE_ROUTE_BEST_LABEL]
-position = 33,500,391,520
+position = 298,900,943,936
 font = interface_button
-fontScale = 0.72
-lineSpace = 10
+fontScale = 1.296
+lineSpace = 18
 alignment = center
 bShowGlowCursor = 0
 
 [TRADE_ROUTE_RESULTS_TITLE]
-position = 422,82,755,100
+position = 999,148,1599,180
 font = interface_quest_textn
-fontScale = 0.72
-lineSpace = 10
+fontScale = 1.296
+lineSpace = 18
 alignment = center
 bShowGlowCursor = 0
 
@@ -165,7 +165,7 @@ command = click, select:TRADEBOOK_TABLE_GOODS
 command = deactivate,event:exitCancel
 command = downstep
 command = upstep
-position = 760,125,774,508
+position = 1608,225,1633,914
 ownedcontrol = TRADEBOOK_TABLE_GOODS
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;	STATISTICS
@@ -176,7 +176,7 @@ command = click, select:TRADEBOOK_TABLE_GOODS
 command = deactivate,event:exitCancel
 command = downstep
 command = upstep
-position = 760,125,774,508
+position = 1608,225,1633,914
 ownedcontrol = TRADEBOOK_TABLE_GOODS
 
 [TRADE_ROUTE_TABLE_GOODS]
@@ -184,7 +184,7 @@ command = deactivate,event:exitCancel
 command = click,select:TRADE_ROUTE_TABLE_GOODS
 command = upstep
 command = downstep
-position = 422,100,755,511
+position = 999,180,1599,919
 backimage = piclist=BLANK, picname=BLANK, color=(235,128,128,128)
 selectimage = piclist=le_icons, picname=selectbar, color=(225,128,128,128)
 scroller = TRADE_ROUTE_SCROLL_GOODS
@@ -196,20 +196,20 @@ headerlineheight = 1
 borderwidth = 0
 bordercornersize = 0,0
 fonttitle = INTERFACE_QUEST_TEXTN
-fonttitlescale = 0.72
+fonttitlescale = 1.296
 fontcell = INTERFACE_QUEST_TEXTN
-fontcellscale = 0.72
+fontcellscale = 1.296
 fontcellvalignment = center
-colswidth = 115,22,50,50,45,59
-rowsheight = 27,22
-NormalLineHeight = 16
+colswidth = 207,39,90,90,81,106
+rowsheight = 48,39
+NormalLineHeight = 28
 
 [TRADE_ROUTE_SCROLL_GOODS]
 command = click, select:TRADE_ROUTE_TABLE_GOODS
 command = deactivate,event:exitCancel
 command = downstep
 command = upstep
-position = 760,125,774,508
+position = 1608,225,1633,914
 ownedcontrol = TRADE_ROUTE_TABLE_GOODS
 
 [TRADE_BEST_TABLE_GOODS]
@@ -217,7 +217,7 @@ command = deactivate,event:exitCancel
 command = click,select:TRADE_BEST_TABLE_GOODS
 command = upstep
 command = downstep
-position = 422,100,755,511
+position = 999,180,1599,919
 backimage = piclist=BLANK, picname=BLANK, color=(235,128,128,128)
 selectimage = piclist=le_icons, picname=selectbar, color=(225,128,128,128)
 scroller = TRADE_BEST_SCROLL_GOODS
@@ -229,20 +229,20 @@ headerlineheight = 1
 borderwidth = 0
 bordercornersize = 0,0
 fonttitle = INTERFACE_QUEST_TEXTN
-fonttitlescale = 0.68
+fonttitlescale = 1.224
 fontcell = INTERFACE_QUEST_TEXTN
-fontcellscale = 0.68
+fontcellscale = 1.224
 fontcellvalignment = center
-colswidth = 105,80,42,42,32,40
-rowsheight = 27,22
-NormalLineHeight = 16
+colswidth = 189,144,75,75,57,72
+rowsheight = 48,39
+NormalLineHeight = 28
 
 [TRADE_BEST_SCROLL_GOODS]
 command = click, select:TRADE_BEST_TABLE_GOODS
 command = deactivate,event:exitCancel
 command = downstep
 command = upstep
-position = 760,125,774,508
+position = 1608,225,1633,914
 ownedcontrol = TRADE_BEST_TABLE_GOODS
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;	STATISTICS
